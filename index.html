@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Right Triangles &amp; Pythagoras – Interactive 3D Lesson</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Right Triangles &amp; Pythagoras</h1>
+      <small>Learn it · Explore it in 3D · Test it</small>
+    </div>
+    <div class="hud">
+      <div class="score" id="score" title="Stars you collected">★ <span id="starCount">0</span> / 8</div>
+      <button class="reset-btn" id="resetAll" type="button">Reset</button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Lesson tabs">
+    <button class="tab" role="tab" data-tab="learn" aria-selected="true"><span class="n">1</span>Learn</button>
+    <button class="tab" role="tab" data-tab="explore" aria-selected="false"><span class="n">2</span>Explore</button>
+    <button class="tab" role="tab" data-tab="quiz" aria-selected="false"><span class="n">3</span>Think &amp; Quiz</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===================== TAB 1: LEARN ===================== -->
+  <section class="tabpanel active" id="tab-learn" role="tabpanel">
+
+    <div class="card">
+      <span class="badge">Part 1</span>
+      <div class="split">
+        <div>
+          <h2>Meet the right triangle</h2>
+          <p class="lead">A <b>right triangle</b> has one square corner. That corner is a <b>right angle</b>, and it measures exactly 90°.</p>
+          <p>The three sides have special names:</p>
+          <div class="chips">
+            <span class="chip">leg <span class="a">a</span></span>
+            <span class="chip sun">leg <span class="b">b</span></span>
+            <span class="chip coral">hypotenuse <span class="c">c</span></span>
+          </div>
+          <p style="margin-top:14px">The two <b>legs</b> touch the right angle. The <b>hypotenuse</b> is across from it and is always the <b>longest side</b>.</p>
+          <p>Look around: ladders, ramps, roofs, zip lines and the corner of this screen all make right triangles.</p>
+        </div>
+        <svg viewBox="0 0 320 240" role="img" aria-label="A right triangle with legs a and b and hypotenuse c">
+          <polygon points="50,200 50,40 270,200" fill="#fff1c4" stroke="#0e3b43" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="50" y1="200" x2="50" y2="40" stroke="#3b95d9" stroke-width="8" stroke-linecap="round"/>
+          <line x1="50" y1="200" x2="270" y2="200" stroke="#e0a000" stroke-width="8" stroke-linecap="round"/>
+          <line x1="50" y1="40" x2="270" y2="200" stroke="#f2593f" stroke-width="8" stroke-linecap="round"/>
+          <path d="M50 172 H78 V200" fill="none" stroke="#0e3b43" stroke-width="3"/>
+          <text x="14" y="128" font-size="26" font-weight="800" fill="#3b95d9">a</text>
+          <text x="152" y="230" font-size="26" font-weight="800" fill="#9a6a00">b</text>
+          <text x="172" y="106" font-size="26" font-weight="800" fill="#f2593f">c</text>
+          <text x="88" y="190" font-size="14" font-weight="800" fill="#0e3b43">90°</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge sky">Part 2</span>
+      <div class="split flip">
+        <div>
+          <p class="lead" style="margin-top:0"><b>The Pythagorean theorem</b></p>
+          <div class="squares" id="unitSquares" aria-label="3 by 3 plus 4 by 4 equals 5 by 5"></div>
+          <p class="caption" style="text-align:center">9 + 16 = 25, so a 3-4-5 triangle has a right angle.</p>
+        </div>
+        <div>
+          <h2>Squares tell the secret</h2>
+          <p>A <b>square</b> of a number means the number times itself. For example, 3² = 3 × 3 = 9.</p>
+          <p>Build a square on each side of a right triangle. The two small squares on the legs together have <b>exactly the same area</b> as the big square on the hypotenuse.</p>
+          <div class="formula"><span class="a">a²</span> + <span class="b">b²</span> = <span class="c">c²</span></div>
+          <p>Careful: you <b>add the squares</b>, not the sides!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge teal">Part 3</span>
+      <h2>Finding a missing side</h2>
+      <div class="two-col">
+        <div class="step-box">
+          <h3>Missing hypotenuse</h3>
+          <div class="formula">c = √(a² + b²)</div>
+          <ol>
+            <li>Square both legs.</li>
+            <li>Add the two squares.</li>
+            <li>Find the number that times itself gives the sum.</li>
+          </ol>
+        </div>
+        <div class="step-box">
+          <h3>Missing leg</h3>
+          <div class="formula">a = √(c² − b²)</div>
+          <ol>
+            <li>Square the hypotenuse and the leg you know.</li>
+            <li><b>Subtract</b> the small square from the big one.</li>
+            <li>Find the number that times itself gives the answer.</li>
+          </ol>
+        </div>
+      </div>
+      <p style="margin-top:16px"><b>Whole-number triangles worth remembering:</b></p>
+      <div class="chips"><span class="chip">3-4-5</span><span class="chip sun">6-8-10</span><span class="chip coral">5-12-13</span><span class="chip teal">8-15-17</span><span class="chip">9-12-15</span><span class="chip sun">15-20-25</span></div>
+    </div>
+
+    <div class="card">
+      <span class="badge coral">Part 4</span>
+      <div class="split">
+        <div>
+          <h2>The 30° rule</h2>
+          <p>In a right triangle with a 30° angle, the other angle is 60°. The side across from 30° is <b>half of the hypotenuse</b>.</p>
+          <div class="formula">short leg = hypotenuse ÷ 2</div>
+          <p>Why? Put two of these triangles together and you get an <b>equilateral triangle</b>. All its sides are equal. The long side is the hypotenuse, and the short leg is only <b>half</b> of that side.</p>
+        </div>
+        <svg viewBox="0 0 320 260" role="img" aria-label="Two 30-60-90 triangles make an equilateral triangle">
+          <polygon points="160,20 40,228 280,228" fill="#d3f1ec" stroke="#0e3b43" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="160,20 40,228 160,228" fill="#ffe1da" stroke="#0e3b43" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="160" y1="20" x2="160" y2="228" stroke="#0e3b43" stroke-width="3" stroke-dasharray="7 6"/>
+          <path d="M138 228 V206 H160" fill="none" stroke="#0e3b43" stroke-width="3"/>
+          <text x="167" y="66" font-size="16" font-weight="800">30°</text>
+          <text x="62" y="219" font-size="16" font-weight="800">60°</text>
+          <text x="86" y="252" font-size="15" font-weight="800" fill="#f2593f">short leg</text>
+          <text x="50" y="108" font-size="15" font-weight="800" fill="#0e3b43" transform="rotate(-60 50 108)">hypotenuse</text>
+        </svg>
+      </div>
+    </div>
+
+    <h2 style="margin:36px 0 16px">Worked examples</h2>
+    <div class="example-grid" id="examples" style="margin-bottom:30px"></div>
+
+    <div class="card remember">
+      <h2>Remember</h2>
+      <ul>
+        <li>The hypotenuse is across from the right angle and is the longest side.</li>
+        <li><b>a² + b² = c²</b>. Add the <b>squares</b>, never the sides.</li>
+        <li>Looking for a leg? Subtract: c² − b².</li>
+        <li>With a 30° angle, the short leg is half of the hypotenuse.</li>
+      </ul>
+    </div>
+
+    <div class="cta-row"><button class="btn teal" type="button" data-go="explore">Start exploring in 3D →</button></div>
+  </section>
+
+  <!-- ===================== TAB 2: EXPLORE ===================== -->
+  <section class="tabpanel" id="tab-explore" role="tabpanel">
+
+    <div class="pills" role="tablist" aria-label="Simulations">
+      <button class="pill" role="tab" data-sim="1" aria-selected="true"><span class="dot">1</span>Cat Rescue</button>
+      <button class="pill" role="tab" data-sim="2" aria-selected="false"><span class="dot">2</span>Skate Park Ramp</button>
+      <button class="pill" role="tab" data-sim="3" aria-selected="false"><span class="dot">3</span>Forest Zip Line</button>
+    </div>
+
+    <!-- ---- Sim 1 ---- -->
+    <div class="simpane active" id="sim1">
+      <div class="card">
+        <span class="badge coral">Simulation 1</span>
+        <h2>Cat Rescue</h2>
+        <p class="story">A cat is stuck on top of a tall brick wall! A wide pond lies at the bottom of the wall, so the ladder has to stand on the far side of the pond. The firefighters have ladders of different lengths. Drag the 3D scene to look around, then decide.</p>
+        <div class="sim-grid">
+          <div class="view3d">
+            <canvas id="cv1" aria-label="3D scene: a cat on a brick wall, a pond, a fire truck"></canvas>
+            <div class="hint">Drag to turn · scroll or pinch to zoom</div>
+          </div>
+          <div class="panel">
+            <div class="know">
+              <h3>What we know</h3>
+              <ul>
+                <li><span>Wall (a)</span><span>8 m</span></li>
+                <li><span>Pond (b)</span><span>6 m</span></li>
+                <li><span>Ladder (c)</span><span class="q-mark">?</span></li>
+              </ul>
+            </div>
+            <div class="toggles"><label><input type="checkbox" id="chk1" checked> Show the blueprint triangle</label></div>
+            <canvas class="diagram" id="dg1" aria-label="Right triangle with squares on its sides"></canvas>
+            <p class="caption">Two squares are known. Can you work out the third?</p>
+          </div>
+        </div>
+        <div class="wwyd" id="wwyd1"></div>
+        <div class="cta-row"><button class="btn teal" type="button" data-simgo="2">Next simulation →</button></div>
+      </div>
+    </div>
+
+    <!-- ---- Sim 2 ---- -->
+    <div class="simpane" id="sim2">
+      <div class="card">
+        <span class="badge sky">Simulation 2</span>
+        <h2>Skate Park Ramp</h2>
+        <p class="story">Workers are building a new ramp in the skate park. The ramp is 8 meters long and it goes up at an angle of 30°. They want to know how high the top will be. Watch the skater roll up and down.</p>
+        <div class="sim-grid">
+          <div class="view3d">
+            <canvas id="cv2" aria-label="3D scene: a skate park ramp with a skater"></canvas>
+            <div class="hint">Drag to turn · scroll or pinch to zoom</div>
+          </div>
+          <div class="panel">
+            <div class="know">
+              <h3>What we know</h3>
+              <ul>
+                <li><span>Ramp (hypotenuse)</span><span>8 m</span></li>
+                <li><span>Angle</span><span>30°</span></li>
+                <li><span>Height</span><span class="q-mark">?</span></li>
+              </ul>
+            </div>
+            <div class="toggles">
+              <label><input type="checkbox" id="chk2" checked> Show the blueprint triangle</label>
+              <label><input type="checkbox" id="hint2"> Need a hint? Mirror the triangle</label>
+            </div>
+            <canvas class="diagram wide" id="dg2" aria-label="Right triangle for the ramp"></canvas>
+            <p class="caption" id="cap2"></p>
+          </div>
+        </div>
+        <div class="wwyd" id="wwyd2"></div>
+        <div class="cta-row"><button class="btn teal" type="button" data-simgo="3">Next simulation →</button></div>
+      </div>
+    </div>
+
+    <!-- ---- Sim 3 ---- -->
+    <div class="simpane" id="sim3">
+      <div class="card">
+        <span class="badge teal">Simulation 3</span>
+        <h2>Forest Zip Line</h2>
+        <p class="story">A zip line runs from a wooden tower down to a post on the ground. The steel cable is 25 meters long and it lands 20 meters away from the bottom of the tower. How tall is the platform at the top of the tower?</p>
+        <div class="sim-grid">
+          <div class="view3d">
+            <canvas id="cv3" aria-label="3D scene: a wooden tower and a zip line"></canvas>
+            <div class="hint">Drag to turn · scroll or pinch to zoom</div>
+          </div>
+          <div class="panel">
+            <div class="know">
+              <h3>What we know</h3>
+              <ul>
+                <li><span>Cable (hypotenuse)</span><span>25 m</span></li>
+                <li><span>Distance on the ground</span><span>20 m</span></li>
+                <li><span>Tower height</span><span class="q-mark">?</span></li>
+              </ul>
+            </div>
+            <div class="toggles"><label><input type="checkbox" id="chk3" checked> Show the blueprint triangle</label></div>
+            <canvas class="diagram" id="dg3" aria-label="Right triangle with squares for the zip line"></canvas>
+            <p class="caption">Two squares are known. Can you work out the third?</p>
+          </div>
+        </div>
+        <div class="wwyd" id="wwyd3"></div>
+        <div class="cta-row"><button class="btn coral" type="button" data-go="quiz">Go to Think &amp; Quiz →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 3: THINK & QUIZ ===================== -->
+  <section class="tabpanel" id="tab-quiz" role="tabpanel">
+
+    <div class="card">
+      <span class="badge teal">Think</span>
+      <h2>Reflection</h2>
+      <p>Take a minute to think. There are no wrong answers here.</p>
+      <div class="reflect-list">
+        <div><label for="r1">1. In your own words: what is the hypotenuse, and how do you find it?</label><textarea id="r1"></textarea></div>
+        <div><label for="r2">2. Which simulation did you like the most? What did you notice?</label><textarea id="r2"></textarea></div>
+        <div><label for="r3">3. Where else in real life can you find right triangles?</label><textarea id="r3"></textarea></div>
+        <div><label for="r4">4. Which mistake could you make with a² + b² = c²? How can you avoid it?</label><textarea id="r4"></textarea></div>
+        <div><label for="r5">5. What do you still want to practice?</label><textarea id="r5"></textarea></div>
+      </div>
+      <div class="cta-row" style="justify-content:flex-start;align-items:center">
+        <button class="btn plain" type="button" id="copyRef">Copy my answers</button><span class="copied" id="copied" hidden>Copied!</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge coral">Quiz</span>
+      <h2>5 quick questions</h2>
+      <div id="quizBox"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Right Triangles &amp; Pythagoras · An interactive lesson for grades 5–6</footer>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
