@@ -281,3 +281,27 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 1
   .tabpanel.active, .simpane.active { animation: none; }
   .score.pop { animation: none; }
 }
+
+/* ---------- step-by-step solution ---------- */
+.solution { margin-top: 22px; background: var(--sun-l); border: 3px solid var(--ink); border-radius: 16px; padding: 20px; }
+.solution h3 { font-size: 1.3rem; }
+.solution .sub { color: var(--muted); margin-bottom: 12px; }
+.sol-steps { display: grid; gap: 12px; margin-bottom: 14px; }
+.sol-step {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 12px 16px;
+  animation: stepin .4s ease;
+}
+@keyframes stepin { from { opacity: 0; transform: translateY(10px); } }
+.sol-step .num {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--sun); border: 3px solid var(--ink);
+  display: grid; place-items: center; font-weight: 800;
+}
+.sol-step.last .num { background: var(--teal); color: #fff; }
+.sol-step h4 { margin: 0 0 2px; font-size: 1.05rem; }
+.sol-step p { margin: 0; }
+.sol-step .math { display: inline-block; margin-top: 4px; background: var(--bg); border: 2px dashed var(--ink); border-radius: 10px; padding: 2px 12px; font-weight: 800; font-size: 1.1rem; }
+.sol-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.sol-count { font-weight: 800; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .sol-step { animation: none; } }

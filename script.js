@@ -622,6 +622,67 @@
     });
   }
 
+
+  /* ================= STEP-BY-STEP SOLUTIONS ================= */
+  const SOLUTIONS = [
+    { title: 'Solution: Cat Rescue', steps: [
+      { t: 'Draw the picture', h: 'The wall (8 m) goes straight up and the ground (6 m) goes sideways. They make a <b>right angle</b>. The ladder is the slanted side, so it is the <b>hypotenuse</b> <span class="c">c</span>.' },
+      { t: 'Write the rule', h: 'We know both legs and want the hypotenuse.', m: '<span class="a">a²</span> + <span class="b">b²</span> = <span class="c">c²</span>' },
+      { t: 'Put in the numbers', h: 'a is the wall and b is the pond.', m: '<span class="a">8²</span> + <span class="b">6²</span> = <span class="c">c²</span>' },
+      { t: 'Square and add', h: 'Look at the diagram: the <span class="c">c²</span> square now has its area.', m: '64 + 36 = 100, so c² = 100', show: function () { drawSquares($('dg1'), A1, B1, ['a² = 64', 'b² = 36', 'c² = 100']); } },
+      { t: 'Find c', h: 'Which number times itself gives 100?', m: '10 × 10 = 100, so c = 10' },
+      { t: 'Answer and check', h: 'The firefighters need a <b>10 m ladder</b>. Check: 10 m is longer than the wall (8 m) and longer than the pond (6 m). The answer makes sense. It is also much less than 8 + 6 = 14, because the ladder takes the shortcut.' }
+    ] },
+    { title: 'Solution: Skate Park Ramp', steps: [
+      { t: 'Find the triangle', h: 'The ramp is the <b>hypotenuse</b> (8 m). The angle at the bottom is 30°. The height we want is the side <b>across from the 30° angle</b>.' },
+      { t: 'Remember the 30° rule', h: 'In a right triangle with a 30° angle, the short leg is half of the hypotenuse.', m: 'short leg = hypotenuse ÷ 2' },
+      { t: 'See why it works', h: 'Mirror the triangle (the hint box is now ticked). Two triangles make an equilateral triangle with all sides equal to 8 m. The height is only <b>half</b> of the long vertical side.', show: function () { $('hint2').checked = true; draw2(); } },
+      { t: 'Calculate', h: 'Use the rule with the ramp length.', m: 'height = 8 ÷ 2 = 4' },
+      { t: 'Answer and check', h: 'The top of the ramp is <b>4 m</b> high. Check: 4 m is shorter than the ramp (8 m), as a leg must be shorter than the hypotenuse.' }
+    ] },
+    { title: 'Solution: Forest Zip Line', steps: [
+      { t: 'Draw the picture', h: 'The tower goes straight up, the ground goes sideways (20 m), and the cable is the slanted side. The cable (25 m) is the <b>hypotenuse</b>. We want a <b>leg</b>: the height.' },
+      { t: 'Choose the rule', h: 'When you look for a leg, you <b>subtract</b> the squares.', m: '<span class="a">a²</span> = <span class="c">c²</span> − <span class="b">b²</span>' },
+      { t: 'Put in the numbers', h: 'c is the cable and b is the ground.', m: '<span class="a">a²</span> = <span class="c">25²</span> − <span class="b">20²</span>' },
+      { t: 'Square and subtract', h: 'Look at the diagram: the <span class="a">a²</span> square now has its area.', m: '625 − 400 = 225, so a² = 225', show: function () { drawSquares($('dg3'), H3, B3, ['a² = 225', 'b² = 400', 'c² = 625']); } },
+      { t: 'Find a', h: 'Which number times itself gives 225?', m: '15 × 15 = 225, so a = 15' },
+      { t: 'Answer and check', h: 'The platform is <b>15 m</b> high. Check with the theorem: 15² + 20² = 225 + 400 = 625, and 25² = 625. It matches! (This is a 3-4-5 triangle, made 5 times bigger: 15-20-25.)' }
+    ] }
+  ];
+
+  function renderSolution(i) {
+    const sol = SOLUTIONS[i], box = $('sol' + (i + 1));
+    let shown = 0;
+    box.innerHTML = '<h3>' + sol.title + '</h3><p class="sub">Go one step at a time. Press the button when you are ready for the next step.</p>' +
+      '<div class="sol-steps"></div><div class="sol-row"><button class="btn" type="button"></button><span class="sol-count"></span></div>';
+    const list = box.querySelector('.sol-steps'), btn = box.querySelector('.btn'), count = box.querySelector('.sol-count');
+    function refresh() {
+      const total = sol.steps.length;
+      count.textContent = shown === 0 ? total + ' steps' : 'Step ' + shown + ' of ' + total;
+      btn.textContent = shown === 0 ? 'Show the first step →' : shown < total ? 'Next step →' : 'Start the solution again';
+      btn.className = 'btn' + (shown === total ? ' plain' : '');
+    }
+    btn.addEventListener('click', () => {
+      if (shown === sol.steps.length) {
+        shown = 0; list.innerHTML = '';
+        if (i === 0) drawSquares($('dg1'), A1, B1, ['a² = 64', 'b² = 36', 'c² = ?']);
+        if (i === 1) { $('hint2').checked = false; draw2(); }
+        if (i === 2) drawSquares($('dg3'), H3, B3, ['a² = ?', 'b² = 400', 'c² = 625']);
+        refresh(); return;
+      }
+      const st = sol.steps[shown++];
+      const d = document.createElement('div');
+      d.className = 'sol-step' + (shown === sol.steps.length ? ' last' : '');
+      d.innerHTML = '<div class="num">' + (shown === sol.steps.length ? '✓' : shown) + '</div><div><h4>' + st.t + '</h4><p>' + st.h + '</p>' +
+        (st.m ? '<span class="math">' + st.m + '</span>' : '') + '</div>';
+      list.appendChild(d);
+      if (st.show) st.show();
+      refresh();
+      d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    refresh();
+  }
+
   /* ================= LEARN TAB: unit squares + examples ================= */
   function renderUnitSquares() {
     const box = $('unitSquares'); box.innerHTML = '';
@@ -731,6 +792,9 @@
     $('hint2').checked = false; draw2();
     document.querySelectorAll('.reflect-list textarea').forEach(t => { t.value = ''; });
     [0, 1, 2].forEach(renderWWYD);
+    drawSquares($('dg1'), A1, B1, ['a² = 64', 'b² = 36', 'c² = ?']);
+    drawSquares($('dg3'), H3, B3, ['a² = ?', 'b² = 400', 'c² = 625']);
+    [0, 1, 2].forEach(renderSolution);
     renderQuiz(); updateScore();
     showSim(1); showTab('learn');
   }
@@ -738,6 +802,7 @@
 
   renderUnitSquares(); renderExamples();
   [0, 1, 2].forEach(renderWWYD);
+  [0, 1, 2].forEach(renderSolution);
   renderQuiz(); draw2(); updateScore();
   setLadder1(null);
   requestAnimationFrame(loop);
